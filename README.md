@@ -1,18 +1,39 @@
-# xmip-core-contract-c
+# xmip-core-contract-c_cpp
 
-A content contract authored in C: the reference every other language here follows. A technology of
-[xmip-core-contract](https://github.com/IlleNilsson/xmip-core-contract); ADR-0042
-decision 3 admits a contract in any declared language, and ADR-0012 makes
-`include/xmip_module.h` in xmip-core-abi the boundary it conforms to.
+An example, and no part of Xmip: a content contract written twice, once in C
+and once in C++, each a shared library of its own that a node opens through
+the module boundary, `include/xmip_module.h` in
+[xmip-core-abi](https://github.com/IlleNilsson/xmip-core-abi) (ADR-0012). The
+owner, 2026-11-28: *contract-c and contract-cpp can be in contract-c_cpp*.
 
-What it claims today: well-formedness is bytes, every Stream is read to its end
-and held (ADR-0042 decision 1). A descriptor a Location binds is kept and
-answered by `implies`. A contract with a real standard replaces the one
-judgment function and nothing else; the entrypoint, the table and the lifecycle
-are done.
+## What it shows
 
-## Verification
+The two files lie side by side in `src/`, and either builds alone:
 
-`verify.ps1` is the gate xgit runs: it builds the loadable library and drives
-it through a probe written against the header's own types. It needs the
-toolchain `prerequisite.toml` declares for this language.
+- `src/contract.c` is the reference the Go, Java and Python examples follow.
+  It exports `xmip_create_module_v1`, refuses a host of another ABI version
+  with the module left untouched, and fills the contract table: the
+  lifecycle (configure, start, stop), `load` keeping the descriptor a
+  Location binds, `validate` reading the Stream to its end through the
+  host's reader, and `implies` answering that descriptor back.
+- `src/contract.cpp` keeps the same table in plain C under `extern "C"` and
+  puts a class behind it that holds the state. Every entry point catches
+  what the class throws and answers a status instead, so no C++ exception
+  ever reaches the host.
+
+Each holds every Stream it reads, well-formedness being bytes (ADR-0042
+decision 1). A contract with a real standard replaces its judging function
+and keeps the rest.
+
+## Where it stands
+
+Mounted at `example/contract-c_cpp` (ADR-0016, amendment 2026-11-28). A
+module of one's own is an external module its author compiles (ADR-0042,
+amendment 2026-11-05), and C and C++ run as native code with none of Rust's
+checks, which is why none of Xmip's own modules is written in them (ADR-0042,
+amendment 2026-10-05). Either file compiles as a shared library with
+`module/foundation/abi/include` on the include path; nothing in the estate
+builds or loads it yet (open problem 236).
+
+The C++ file came from xmip-core-contract-cpp, merged here with its history
+on 2026-11-28.

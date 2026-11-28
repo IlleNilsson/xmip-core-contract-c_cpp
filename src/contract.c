@@ -1,11 +1,10 @@
 /*
- * The C content contract - a technology of xmip-core-contract, in C.
- *
- * ADR-0042 decision 3: a contract may be authored in any declared language
- * over the C ABI, and this is the C one. ADR-0012: the header is the boundary,
- * so this file includes xmip_module.h and nothing of Xmip's Rust. It is the
- * reference for every other language here: the same entrypoint, the same
- * contract table, the same lifecycle.
+ * A content contract in C - an example of a module of one's own, which
+ * ADR-0042 decision 3 makes an external module behind the C ABI, compiled
+ * by its author. ADR-0012: the header is the boundary, so this file includes
+ * xmip_module.h and nothing of Xmip's Rust. It is the reference the other
+ * examples follow: the same entrypoint, the same contract table, the same
+ * lifecycle.
  *
  * What it claims: well-formedness is bytes - a Stream this contract sees is
  * read to its end and held (ADR-0042 decision 1). A descriptor a Location
