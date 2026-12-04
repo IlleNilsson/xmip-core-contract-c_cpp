@@ -3,7 +3,7 @@
 An example, and no part of Xmip: a content contract written twice, once in C
 and once in C++, each a shared library of its own that a node opens through
 the module boundary, `include/xmip_module.h` in
-[xmip-core-abi](https://github.com/IlleNilsson/xmip-core-abi) (ADR-0012). The
+[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (ADR-0012). The
 owner, 2026-11-28: *contract-c and contract-cpp can be in contract-c_cpp*.
 
 ## What it shows
